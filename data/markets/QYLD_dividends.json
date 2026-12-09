@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-08T20:23:39+00:00",
+ "generated_at": "2026-12-09T05:42:23+00:00",
  "ticker": "QYLD",
  "source": "nasdaq",
- "price": 16.65,
+ "price": 16.64,
  "price_date": "2026-12-08",
  "latest": {
   "ex_date": "2026-11-23",
@@ -16,7 +16,7 @@
   "pct": 0.9944
  },
  "ttm_total": 2.1263,
- "ttm_yield": 12.77,
+ "ttm_yield": 12.78,
  "annualized_payout": 1.9044,
  "distribution_rate": 11.44,
  "globalx": {
