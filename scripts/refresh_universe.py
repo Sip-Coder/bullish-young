@@ -25,6 +25,7 @@ FIELDS = {"marketCap":"market_cap","enterpriseValue":"enterprise_value","trailin
  "totalRevenue":"revenue","netIncomeToCommon":"net_income","trailingEps":"eps",
  "totalCash":"total_cash","debtToEquity":"debt_equity_pct","freeCashflow":"levered_fcf",
  "currentPrice":"price","fiftyTwoWeekHigh":"high_52w","fiftyTwoWeekLow":"low_52w",
+ "regularMarketVolume":"volume","averageVolume":"average_volume",
  "sector":"sector","industry":"industry","shortName":"name","regularMarketChangePercent":"chg_pct",
  "regularMarketPreviousClose":"prev_close","regularMarketChange":"change"}
 FREQUENCIES = [(10, "weekly", 52), (45, "monthly", 12), (120, "quarterly", 4),
@@ -49,6 +50,37 @@ def rounded(value, digits=4):
         number = float(value)
         return round(number, digits) if math.isfinite(number) else None
     except (TypeError, ValueError): return None
+
+
+def close_before(closes, when):
+    """Last close on/before a UTC date, tolerant of yfinance's timezone index."""
+    dates = [stamp.date() if hasattr(stamp, "date") else dt.date.fromisoformat(str(stamp)[:10])
+             for stamp in closes.index]
+    found = [float(value) for date, value in zip(dates, closes.values) if date <= when]
+    return found[-1] if found else (float(closes.iloc[0]) if len(closes) else None)
+
+
+def derived_market_metrics(closes, info):
+    latest = float(closes.iloc[-1]); end = closes.index[-1].date()
+    starts = {"perf_1w": end - dt.timedelta(days=7), "perf_1m": end - dt.timedelta(days=30),
+              "perf_3m": end - dt.timedelta(days=91), "perf_6m": end - dt.timedelta(days=182),
+              "perf_ytd": dt.date(end.year - 1, 12, 31), "perf_1y": end - dt.timedelta(days=365)}
+    result = {}
+    for key, day in starts.items():
+        base = close_before(closes, day)
+        result[key] = rounded((latest / base - 1) * 100, 2) if base else None
+    avg = rounded(info.get("averageVolume"), 0)
+    volume = rounded(info.get("regularMarketVolume"), 0)
+    ma50 = rounded(info.get("fiftyDayAverage") or closes.tail(50).mean(), 2)
+    ma200 = rounded(info.get("twoHundredDayAverage") or closes.tail(200).mean(), 2)
+    result.update({"volume": volume, "average_volume": avg,
+                   "relative_volume": rounded(volume / avg, 2) if volume and avg else None,
+                   "ma50": ma50, "ma200": ma200,
+                   "vs_ma50": rounded((latest / ma50 - 1) * 100, 2) if ma50 else None,
+                   "vs_ma200": rounded((latest / ma200 - 1) * 100, 2) if ma200 else None,
+                   "cross_status": "golden" if ma50 and ma200 and ma50 >= ma200 else
+                                   ("death" if ma50 and ma200 else None)})
+    return result
 
 
 def prior_data():
@@ -165,8 +197,7 @@ def pull_one(item, old_stats, old_dividends):
                 row["chg_pct"] = rounded(row["change"] / row["prev_close"] * 100, 4)
             debt = row.get("debt_equity_pct")
             row["debt_equity_ratio"] = rounded(debt / 100, 4) if debt is not None else None
-            row["ma50"] = rounded(closes.tail(50).mean(), 2)
-            row["ma200"] = rounded(closes.tail(200).mean(), 2)
+            row.update(derived_market_metrics(closes, info))
             dividends = normalize_series(tk.dividends)
             splits = normalize_series(tk.splits)
             summary, annual = dividend_summary(dividends, row["price"], row["memberships"])

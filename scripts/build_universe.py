@@ -20,6 +20,8 @@ SOURCES = {
     "R2000": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
 }
 SP500 = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
+NDX = "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies"
+DOW = "https://en.wikipedia.org/wiki/List_of_Dow_Jones_Industrial_Average_companies"
 
 
 def yahoo_ticker(value):
@@ -46,6 +48,31 @@ def sp500_rows():
     table = next(frame for frame in tables if "Symbol" in frame.columns and "Security" in frame.columns)
     return [{"ticker": yahoo_ticker(row.Symbol), "name": str(row.Security).strip(),
              "sector": str(row["GICS Sector"]).strip()} for _, row in table.iterrows()]
+
+
+def wikipedia_rows(url, ticker_names, name_names, sector_names):
+    tables = pd.read_html(io.BytesIO(get(url)))
+    for table in tables:
+        columns = {str(column).strip(): column for column in table.columns}
+        ticker_col = next((columns[name] for name in ticker_names if name in columns), None)
+        name_col = next((columns[name] for name in name_names if name in columns), None)
+        if ticker_col is None or name_col is None or len(table) < 20:
+            continue
+        sector_col = next((columns[name] for name in sector_names if name in columns), None)
+        return [{"ticker": yahoo_ticker(row[ticker_col]), "name": str(row[name_col]).strip(),
+                 "sector": str(row[sector_col]).strip() if sector_col is not None else None}
+                for _, row in table.iterrows()]
+    raise RuntimeError("constituents table not found")
+
+
+def ndx_rows():
+    return wikipedia_rows(NDX, ("Ticker", "Symbol"), ("Company", "Security"),
+                          ("GICS Sector", "Sector"))
+
+
+def dow_rows():
+    return wikipedia_rows(DOW, ("Symbol", "Ticker"), ("Company", "Security"),
+                          ("Industry", "Sector"))
 
 
 def ishares_rows(url):
@@ -81,7 +108,8 @@ def apply_source(items, membership, rows):
 def main():
     items = load_previous()
     fetched = {}
-    jobs = [("SP500", sp500_rows)] + [(key, lambda url=url: ishares_rows(url)) for key, url in SOURCES.items()]
+    jobs = [("SP500", sp500_rows), ("NDX", ndx_rows), ("DOW", dow_rows)]
+    jobs += [(key, lambda url=url: ishares_rows(url)) for key, url in SOURCES.items()]
     for membership, loader in jobs:
         try:
             rows = loader()
@@ -90,7 +118,7 @@ def main():
         except Exception as exc:
             print(f"{membership} failed; retaining previous membership: {exc}")
     rows = []
-    order = {"SP500": 0, "R1000": 1, "R2000": 2}
+    order = {"SP500": 0, "NDX": 1, "DOW": 2, "R1000": 3, "R2000": 4}
     for item in items.values():
         memberships = sorted(set(item.get("memberships") or []), key=lambda value: order.get(value, 9))
         if memberships:
