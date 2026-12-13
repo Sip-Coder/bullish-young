@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Bullish Young — Sources</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a8a3a'/%3E%3Cpath d='M14 43 27 30l9 8 15-18' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-    <link rel="stylesheet" href="assets/app.css" />
-    <link rel="stylesheet" href="assets/mobile.css" />
+    <link rel="stylesheet" href="assets/app.css?v=20261213" />
+    <link rel="stylesheet" href="assets/mobile.css?v=20261213" />
   </head>
   <body>
     <main>
@@ -23,7 +23,12 @@
           — Apache-2.0
         </li>
         <li>SEC EDGAR</li>
-        <li>Universe — Nasdaq-100 stocks held by QYLD (ticker list only)</li>
+        <li>Core hourly universe — existing Nasdaq-100/QYLD set, watchlist, and basket.</li>
+        <li>Broad universe membership only — <a href="https://en.wikipedia.org/wiki/List_of_S%26P_500_companies">Wikipedia S&amp;P 500 list</a> and official iShares IWB (Russell 1000) / IWM (Russell 2000) holdings CSVs. All market, fundamental, split, and dividend values still come from Yahoo Finance.</li>
+        <li>Broad-universe statistics and dividends are refreshed nightly after the US close. Non-core charts are loaded on demand from Yahoo's public chart endpoint, with AllOrigins as a CORS fallback.</li>
+        <li>Dividend streak method — sum Yahoo split-adjusted payouts by complete calendar year, ignore the current partial year, and count consecutive annual increases greater than 0.1% ending at the last complete year. An obvious one-off payout or a missing/extra calendar-year payment is normalized to median regular payout × inferred cadence for streak comparison only; a near-equal annual total can use a higher year-end regular payout as a tie-breaker. The displayed annual sum remains raw. King: 50+; Aristocrat: S&amp;P 500 and 25+; Contender: 10–24.</li>
+        <li>Dividend caveats — Yahoo history depth varies. Special dividends, payout-date shifts, spin-offs, ADRs, and frequency changes can distort calendar-year totals, and a company's published streak may differ.</li>
+        <li>Tag definitions — a King has at least 50 computed annual increases; an Aristocrat is a current S&amp;P 500 member with at least 25; a Contender has 10–24. We cross-check those calculations against commentary from <a href="https://www.suredividend.com/dividend-kings/">Sure Dividend's Kings</a>, <a href="https://www.suredividend.com/dividend-aristocrats-list/">Aristocrats</a>, <a href="https://www.suredividend.com/dividend-contenders/">Contenders</a>, and <a href="https://www.dividendgrowthinvestor.com/2025/12/dividend-kings-list-for-2026.html">Dividend Growth Investor</a>. These sites are credited as secondary checks only; their lists are not republished.</li>
         <li>
           <a href="https://www.globalxetfs.com/funds/qyld#distributions">Global X QYLD fund page</a>
           — official Distributions table, NAV-based distribution rate and 12-month trailing yield
@@ -109,7 +114,7 @@
         </table>
       </div>
     </main>
-    <script src="assets/common.js?v=20261124"></script>
+    <script src="assets/common.js?v=20261213"></script>
     <script>
       shell("sources").then(() => {
         document.querySelector("#last-refresh").textContent = BY.time(

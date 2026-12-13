@@ -104,6 +104,10 @@
   .market-controls select{width:100%;font-size:16px}
   .market-controls button{grid-column:1 / -1;width:max-content;font-size:16px}
   .dividend-headlines{grid-template-columns:1fr}
+  .dividend-summary{grid-template-columns:1fr 1fr}
+  .dividend-summary strong{font-size:17px}
+  #dividends summary,.map-toolbar select{font-size:16px}
+  #market-treemap{height:auto;min-height:0;overflow:visible}.market-filters label:first-child{grid-column:1/-1}
   .dividend-stat-value{font-size:24px}
   .dividend-bar{width:72px;min-width:72px}
   .dividend-pct{font-size:13px}

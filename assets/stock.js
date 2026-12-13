@@ -1,18 +1,35 @@
-let ticker = new URLSearchParams(location.search).get("t")?.toUpperCase(),
+let ticker = new URLSearchParams(location.search).get("t")?.toUpperCase().replace(".", "-"),
   chart,
   mainSeries,
   data = [];
 shell("").then(async () => {
   let s = BY.stock(ticker);
-  if (!s) {
-    document.querySelector("#stock-main").innerHTML = "<h1>Not found</h1>";
-    return;
+  let live = null;
+  if (!s || !BY.isCore(ticker)) {
+    try {
+      live = await BYLive.load(ticker);
+      s = { ...(s || {}), ...live.stock, name: live.stock.name || s?.name, sector: s?.sector || live.stock.sector,
+        industry: s?.industry || live.stock.industry, forward_pe: s?.forward_pe ?? null, memberships: s?.memberships || [] };
+    } catch (error) {
+      if (!s) {
+        document.querySelector("#stock-main").innerHTML = `<h1>${ticker || "Ticker"} not available</h1><p class="notice">${error.message}</p>`;
+        return;
+      }
+    }
   }
   document.title = `Bullish Young — ${ticker}`;
   let basket = BY.basket?.positions?.find((x) => x.ticker === ticker);
   document.querySelector(".stock-head").innerHTML =
-    `<div><h1>${ticker} · ${s.name || ""}</h1><div class="muted">${s.sector || "—"} · ${s.industry || "—"}</div></div>${BY.starButton(ticker)}<span class="stock-price">${BY.money(s.price)}</span><span class="${s.change >= 0 ? "up" : "down"}">${BY.change(s.change)} (${BY.pct(s.chg_pct)})</span>${basket ? `<span class="mobile-break"></span><span class="pill basket-pill ${basket.status.includes("Above") ? "green" : basket.status.includes("10%") ? "amber" : ""}">${BY.money(basket.target_usd)} · ${basket.status}</span>` : ""}`;
-  let dailyData = await fetch(`data/history/${ticker}.json`).then((r) => r.json());
+    `<div><h1>${ticker} · ${s.name || ""}</h1><div class="muted">${s.sector || "—"} · ${s.industry || "—"}</div></div>${s.dividend_tag ? `<span class="dividend-tag">${s.dividend_tag}</span>` : ""}${BY.starButton(ticker)}<span class="stock-price">${BY.money(s.price)}</span><span class="${s.change >= 0 ? "up" : "down"}">${BY.change(s.change)} (${BY.pct(s.chg_pct)})</span>${basket ? `<span class="mobile-break"></span><span class="pill basket-pill ${basket.status.includes("Above") ? "green" : basket.status.includes("10%") ? "amber" : ""}">${BY.money(basket.target_usd)} · ${basket.status}</span>` : ""}`;
+  let chartError = null;
+  let dailyData = await fetch(`data/history/${ticker}.json`).then((r) => r.ok ? r.json() : null).catch(() => null);
+  if (!dailyData?.length) {
+    try { live ||= await BYLive.load(ticker); dailyData = live.daily; }
+    catch (error) {
+      chartError = error.message;
+      dailyData = [];
+    }
+  }
   let longData = await fetch(`data/history_long/${ticker}.json`)
     .then((r) => r.ok ? r.json() : null)
     .catch(() => null);
@@ -32,25 +49,67 @@ shell("").then(async () => {
   document.querySelector("#stock-main").dataset.intradayEligible = intradayEligible ? "1" : "0";
   document.querySelector("#brooks").checked =
     new URLSearchParams(location.search).get("brooks") === "1";
-  const dividendPayload = await fetch(`data/dividends/${ticker}.json`)
+  let dividendPayload = await fetch(`data/dividends/${ticker}.json`)
     .then((r) => r.ok ? r.json() : null)
     .catch(() => null);
-  const mounted = BYChart.mount(document.querySelector("#stock-main"), {
-    ticker,
-    daily: dailyData,
-    weekly: longData,
-    intraday: intradayData,
-    defaultRange: "1Y",
-    defaultInterval: "daily",
-    dividends: dividendPayload?.dividends || [],
-    intradayEligible,
-  });
-  chart = mounted.chart;
-  mainSeries = mounted.mainSeries;
-  data = mounted.data;
+  dividendPayload ||= await BY.dividend(ticker);
+  if (!dividendPayload && live?.dividends) dividendPayload = { dividends: live.dividends };
+  if (dailyData.length) {
+    const mounted = BYChart.mount(document.querySelector("#stock-main"), {
+      ticker,
+      daily: dailyData,
+      weekly: longData,
+      intraday: intradayData,
+      defaultRange: "1Y",
+      defaultInterval: "daily",
+      dividends: dividendPayload?.dividends || [],
+      intradayEligible,
+    });
+    chart = mounted.chart;
+    mainSeries = mounted.mainSeries;
+    data = mounted.data;
+  } else {
+    document.querySelector("#chart").innerHTML = `<p class="notice">${chartError || "No Yahoo chart data is available for this ticker."}</p>`;
+  }
   tradeCalc(s);
+  renderDividends(s, dividendPayload?.dividends || [], dividendPayload?.annual || {});
   stats(s);
 });
+
+function dividendFacts(s, rows, annual = {}) {
+  let paid = rows.map((row) => ({ date: row.ex_date, amount: +(row.amount_adj ?? row.amount) }))
+    .filter((row) => row.date && Number.isFinite(row.amount) && row.amount > 0).sort((a, b) => a.date.localeCompare(b.date));
+  if (!paid.length) return { paid };
+  let recent = paid.slice(-8), gaps = recent.slice(1).map((row, index) =>
+    (new Date(`${row.date}T00:00:00Z`) - new Date(`${recent[index].date}T00:00:00Z`)) / 86400000).sort((a, b) => a - b);
+  let median = gaps.length ? gaps[Math.floor(gaps.length / 2)] : null;
+  let frequency = median == null ? "irregular" : median <= 10 ? "weekly" : median <= 45 ? "monthly" : median <= 120 ? "quarterly" : median <= 220 ? "semiannual" : median <= 430 ? "annual" : "irregular";
+  let count = { weekly: 52, monthly: 12, quarterly: 4, semiannual: 2, annual: 1 }[frequency];
+  let latest = paid.at(-1), cutoff = new Date(); cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
+  let ttm = paid.filter((row) => new Date(`${row.date}T00:00:00Z`) > cutoff).reduce((sum, row) => sum + row.amount, 0);
+  let totals = Object.keys(annual).length ? annual : paid.reduce((out, row) => {
+    let year = row.date.slice(0, 4); out[year] = (out[year] || 0) + row.amount; return out;
+  }, {});
+  return { paid, latest, frequency, ttm, forward: count ? latest.amount * count : null, totals,
+    yield: s.dividend_yield ?? (count && s.price ? latest.amount * count / s.price * 100 : null) };
+}
+
+function renderDividends(s, rows, annual) {
+  let el = document.querySelector("#dividends"), facts = dividendFacts(s, rows, annual);
+  if (!facts.paid.length) { el.innerHTML = `<h2>Dividends</h2><p class="muted">No dividend</p>`; return; }
+  let years = Object.entries(facts.totals).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 12);
+  el.innerHTML = `<h2>Dividends ${s.dividend_tag ? `<span class="dividend-tag">${s.dividend_tag}</span>` : ""}</h2>
+    <div class="dividend-summary">
+      <div><span>Latest</span><strong>${BY.money(facts.latest.amount)}</strong><small>Ex-date ${facts.latest.date}</small></div>
+      <div><span>Frequency</span><strong>${facts.frequency}</strong></div>
+      <div><span>TTM total</span><strong>${BY.money(s.ttm_dividend ?? facts.ttm)}</strong></div>
+      <div><span>Forward annual</span><strong>${BY.money(s.forward_dividend ?? facts.forward)}</strong></div>
+      <div><span>Forward yield</span><strong>${facts.yield == null ? "—" : `${BY.fmt(facts.yield)}%`}</strong></div>
+      <div><span>Increase streak</span><strong>${s.dividend_streak ?? "—"}${s.dividend_streak != null ? " years" : ""}</strong></div>
+    </div>
+    <div class="table-wrap dividend-history"><table><thead><tr><th class="text">Year</th><th>Split-adjusted dividends/share</th></tr></thead><tbody>${years.map(([year, total]) => `<tr><td class="text">${year}</td><td>${BY.money(total)}</td></tr>`).join("")}</tbody></table></div>
+    <details><summary>Recent payouts</summary><div class="table-wrap"><table><thead><tr><th class="text">Ex-date</th><th>Split-adjusted amount</th></tr></thead><tbody>${facts.paid.slice(-16).reverse().map((row) => `<tr><td class="text">${row.date}</td><td>${BY.money(row.amount)}</td></tr>`).join("")}</tbody></table></div></details>`;
+}
 
 function tradeCalc(s) {
   let el = document.querySelector("#trade-calc");
@@ -135,7 +194,7 @@ function tradeCalc(s) {
       ["Market Cap", BY.big(s.market_cap)],
       ["Enterprise Value", BY.big(s.enterprise_value)],
       ["Trailing P/E", BY.fmt(s.pe)],
-      ["Forward P/E", BY.fmt(s.forward_pe)],
+      ["Forward P/E", `${BY.fmt(s.forward_pe)}${s.live && !s.memberships?.length ? ' <span class="muted">(not available from live chart data)</span>' : ""}`],
       ["PEG Ratio", BY.fmt(s.peg)],
       ["Price/Sales", BY.fmt(s.ps)],
       ["Price/Book", BY.fmt(s.pb)],
