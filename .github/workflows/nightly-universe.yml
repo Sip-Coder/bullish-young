@@ -1,0 +1,73 @@
+name: Nightly universe refresh
+on:
+  schedule:
+    - cron: "30 3 * * 2-6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: refresh-market-data
+  cancel-in-progress: false
+jobs:
+  build-universe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas lxml
+      - run: python scripts/build_universe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: universe-list
+          path: data/universe_all.json
+  refresh:
+    needs: build-universe
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with:
+          name: universe-list
+          path: data
+      - run: pip install yfinance pandas
+      - run: python scripts/refresh_universe.py --shard-index ${{ matrix.shard }} --shard-count 8 --workers 4 --output .tmp/shard-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: universe-shard-${{ matrix.shard }}
+          path: .tmp/shard-${{ matrix.shard }}.json
+  merge:
+    needs: [build-universe, refresh]
+    if: always() && needs.build-universe.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with:
+          name: universe-list
+          path: data
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: universe-shard-*
+          path: .tmp/shards
+      - run: python scripts/refresh_universe.py --merge-dir .tmp/shards
+      - name: Commit refreshed data
+        run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          git add data/universe_all.json data/universe_stats.json data/universe_dividends
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Nightly universe refresh $(date -u +%FT%TZ)"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
