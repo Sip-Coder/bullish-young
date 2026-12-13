@@ -108,6 +108,7 @@
   .dividend-summary strong{font-size:17px}
   #dividends summary,.map-toolbar select{font-size:16px}
   #market-treemap{height:auto;min-height:0;overflow:visible}.market-filters label:first-child{grid-column:1/-1}
+  .market-map-layout{display:block}.market-view-menu{display:none}.market-view-mobile{display:inline-block}.market-view-mobile select{display:block;margin-top:3px;width:100%}#market-treemap{height:650px;min-height:650px}.market-map-main{width:100%}.market-legend-bar{width:90px}.legend{flex-wrap:wrap}.sector-label{font-size:10px}.industry-label{font-size:7px}
   .dividend-stat-value{font-size:24px}
   .dividend-bar{width:72px;min-width:72px}
   .dividend-pct{font-size:13px}
