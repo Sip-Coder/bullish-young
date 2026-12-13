@@ -5,7 +5,7 @@ let ticker = new URLSearchParams(location.search).get("t")?.toUpperCase().replac
 shell("").then(async () => {
   let s = BY.stock(ticker);
   let live = null;
-  if (!s || !BY.isCore(ticker)) {
+  if (!s) {
     try {
       live = await BYLive.load(ticker);
       s = { ...(s || {}), ...live.stock, name: live.stock.name || s?.name, sector: s?.sector || live.stock.sector,

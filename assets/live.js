@@ -11,7 +11,7 @@
     let error;
     for (let url of [base(ticker), proxy(base(ticker))]) {
       try {
-        let response = await fetch(url, { cache: "no-cache" });
+        let response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(7000) });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         let payload = await response.json(), value = parse(ticker, payload);
         try { sessionStorage.setItem(key, JSON.stringify({ saved: Date.now(), value })); } catch (_) {}
