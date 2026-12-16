@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-16T00:19:48+00:00",
- "as_of": "2026-12-16T00:19:48+00:00",
+ "generated_at": "2026-12-16T01:08:22+00:00",
+ "as_of": "2026-12-16T01:08:22+00:00",
  "total": 45000,
  "cash_reserve": 3250,
  "positions": [
@@ -14,12 +14,12 @@
    "first_half_usd": 2500.0,
    "second_half_usd": 2500.0,
    "price": 119.22,
-   "ma50": 179.99,
-   "pct_vs_ma50": -33.76,
+   "ma50": 181.23,
+   "pct_vs_ma50": -34.22,
    "pct_vs_entry": -23.31,
    "status": "Down 10% from entry: signal",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "AVGO",
@@ -31,12 +31,12 @@
    "first_half_usd": 2000.0,
    "second_half_usd": 2000.0,
    "price": 349.95,
-   "ma50": 334.21,
-   "pct_vs_ma50": 4.71,
+   "ma50": 333.89,
+   "pct_vs_ma50": 4.81,
    "pct_vs_entry": 2.44,
    "status": "Above 50D: signal",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "MU",
@@ -48,12 +48,12 @@
    "first_half_usd": 1450.0,
    "second_half_usd": 1450.0,
    "price": 743.26,
-   "ma50": 805.85,
-   "pct_vs_ma50": -7.77,
+   "ma50": 807.13,
+   "pct_vs_ma50": -7.91,
    "pct_vs_entry": 4.33,
    "status": "Below 50D: waiting",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "MRVL",
@@ -65,12 +65,12 @@
    "first_half_usd": 650.0,
    "second_half_usd": 650.0,
    "price": 149.16,
-   "ma50": 186.35,
-   "pct_vs_ma50": -19.96,
+   "ma50": 187.11,
+   "pct_vs_ma50": -20.28,
    "pct_vs_entry": 0.28,
    "status": "Below 50D: waiting",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "ASML",
@@ -82,12 +82,12 @@
    "first_half_usd": 1400.0,
    "second_half_usd": 1400.0,
    "price": 1271.99,
-   "ma50": 1491.57,
-   "pct_vs_ma50": -14.72,
+   "ma50": 1496.05,
+   "pct_vs_ma50": -14.98,
    "pct_vs_entry": -8.03,
    "status": "Below 50D: waiting",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "LRCX",
@@ -99,12 +99,12 @@
    "first_half_usd": 1000.0,
    "second_half_usd": 1000.0,
    "price": 171.27,
-   "ma50": 230.12,
-   "pct_vs_ma50": -25.57,
+   "ma50": 231.32,
+   "pct_vs_ma50": -25.96,
    "pct_vs_entry": -18.71,
    "status": "Down 10% from entry: signal",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "MSFT",
@@ -116,12 +116,12 @@
    "first_half_usd": 2250.0,
    "second_half_usd": 2250.0,
    "price": 422.28,
-   "ma50": 506.54,
-   "pct_vs_ma50": -16.63,
+   "ma50": 508.26,
+   "pct_vs_ma50": -16.92,
    "pct_vs_entry": -16.59,
    "status": "Down 10% from entry: signal",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "META",
@@ -133,12 +133,12 @@
    "first_half_usd": 2250.0,
    "second_half_usd": 2250.0,
    "price": 657.72,
-   "ma50": 650.96,
-   "pct_vs_ma50": 1.04,
+   "ma50": 650.82,
+   "pct_vs_ma50": 1.06,
    "pct_vs_entry": 6.28,
    "status": "Above 50D: signal",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "GOOGL",
@@ -151,11 +151,11 @@
    "first_half_usd": 1500.0,
    "second_half_usd": 1500.0,
    "price": 262.57,
-   "ma50": 301.65,
-   "pct_vs_ma50": -12.96,
+   "ma50": 302.45,
+   "pct_vs_ma50": -13.19,
    "pct_vs_entry": -6.29,
    "status": "Below 50D: waiting",
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "CSCO",
@@ -167,12 +167,12 @@
    "first_half_usd": 1250.0,
    "second_half_usd": 1250.0,
    "price": 118.44,
-   "ma50": 105.86,
-   "pct_vs_ma50": 11.88,
+   "ma50": 105.6,
+   "pct_vs_ma50": 12.16,
    "pct_vs_entry": 24.53,
    "status": "Above 50D: signal",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "ALAB",
@@ -184,12 +184,12 @@
    "first_half_usd": 1000.0,
    "second_half_usd": 1000.0,
    "price": 187.8,
-   "ma50": 242.84,
-   "pct_vs_ma50": -22.67,
+   "ma50": 243.97,
+   "pct_vs_ma50": -23.02,
    "pct_vs_entry": -11.25,
    "status": "Down 10% from entry: signal",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "MPWR",
@@ -201,12 +201,12 @@
    "first_half_usd": 1325.0,
    "second_half_usd": 1325.0,
    "price": 1280.33,
-   "ma50": 1295.37,
-   "pct_vs_ma50": -1.16,
+   "ma50": 1295.67,
+   "pct_vs_ma50": -1.18,
    "pct_vs_entry": -2.81,
    "status": "Below 50D: waiting",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "SNDK",
@@ -218,12 +218,12 @@
    "first_half_usd": 800.0,
    "second_half_usd": 800.0,
    "price": 82.25,
-   "ma50": 127.98,
-   "pct_vs_ma50": -35.73,
+   "ma50": 128.91,
+   "pct_vs_ma50": -36.2,
    "pct_vs_entry": -89.68,
    "status": "Down 10% from entry: signal",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "WDC",
@@ -235,12 +235,12 @@
    "first_half_usd": 750.0,
    "second_half_usd": 750.0,
    "price": 313.16,
-   "ma50": 329.26,
-   "pct_vs_ma50": -4.89,
+   "ma50": 329.59,
+   "pct_vs_ma50": -4.98,
    "pct_vs_entry": 10.53,
    "status": "Below 50D: waiting",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   },
   {
    "ticker": "STX",
@@ -252,12 +252,12 @@
    "first_half_usd": 750.0,
    "second_half_usd": 750.0,
    "price": 510.69,
-   "ma50": 592.93,
-   "pct_vs_ma50": -13.87,
+   "ma50": 594.61,
+   "pct_vs_ma50": -14.11,
    "pct_vs_entry": 1.25,
    "status": "Below 50D: waiting",
    "flag": null,
-   "as_of": "2026-12-16T00:19:48+00:00"
+   "as_of": "2026-12-16T01:08:22+00:00"
   }
  ]
 }
