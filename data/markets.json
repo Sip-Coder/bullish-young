@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-18T18:52:45+00:00",
+ "generated_at": "2026-12-18T22:46:03+00:00",
  "series": {
   "QYLD": {
    "ticker": "QYLD",
    "slug": "QYLD",
    "name": "Global X NASDAQ 100 Covered Cal",
-   "price": 17.11,
+   "price": 17.12,
    "price_date": "2026-12-18",
    "ttm_total": 2.129,
    "ttm_yield": 12.44,
    "annualized_payout": 1.908,
-   "distribution_rate": 11.15,
+   "distribution_rate": 11.14,
    "latest_dividend": {
     "ex_date": "2026-11-23",
     "record_date": null,
@@ -35,7 +35,7 @@
    "ticker": "ES=F",
    "slug": "ES-F",
    "name": "E-Mini S&P 500 Dec 26",
-   "price": 7360.0,
+   "price": 7373.0,
    "price_date": "2026-12-18"
   }
  }
