@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-26T08:07:48+00:00",
- "as_of": "2026-12-26T08:07:48+00:00",
+ "generated_at": "2026-12-26T09:00:53+00:00",
+ "as_of": "2026-12-26T09:00:53+00:00",
  "count": 102,
  "stocks": [
   {
    "ticker": "AAPL",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/AAPL/key-statistics/",
    "market_cap": 5023339642880,
    "enterprise_value": 5061096243200,
@@ -51,7 +51,7 @@
   },
   {
    "ticker": "ABNB",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ABNB/key-statistics/",
    "market_cap": 110170546176,
    "enterprise_value": 98397036544,
@@ -100,7 +100,7 @@
   },
   {
    "ticker": "ADBE",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ADBE/key-statistics/",
    "market_cap": 81459560448,
    "enterprise_value": 81595097088,
@@ -149,7 +149,7 @@
   },
   {
    "ticker": "ADI",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ADI/key-statistics/",
    "market_cap": 173435289600,
    "enterprise_value": 180028375040,
@@ -198,7 +198,7 @@
   },
   {
    "ticker": "ADP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ADP/key-statistics/",
    "market_cap": 125371645952,
    "enterprise_value": 127633948672,
@@ -247,7 +247,7 @@
   },
   {
    "ticker": "ADSK",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ADSK/key-statistics/",
    "market_cap": 45483360256,
    "enterprise_value": 48473358336,
@@ -296,7 +296,7 @@
   },
   {
    "ticker": "AEP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/AEP/key-statistics/",
    "market_cap": 69007826944,
    "enterprise_value": 124730818560,
@@ -345,7 +345,7 @@
   },
   {
    "ticker": "ALAB",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ALAB/key-statistics/",
    "market_cap": 36188631040,
    "enterprise_value": 34855378944,
@@ -394,7 +394,7 @@
   },
   {
    "ticker": "ALNY",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ALNY/key-statistics/",
    "market_cap": 23037263872,
    "enterprise_value": 22446866432,
@@ -443,7 +443,7 @@
   },
   {
    "ticker": "AMAT",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/AMAT/key-statistics/",
    "market_cap": 234186178560,
    "enterprise_value": 232154202112,
@@ -492,7 +492,7 @@
   },
   {
    "ticker": "AMD",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/AMD/key-statistics/",
    "market_cap": 796252045312,
    "enterprise_value": 782480965632,
@@ -538,7 +538,7 @@
   },
   {
    "ticker": "AMGN",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/AMGN/key-statistics/",
    "market_cap": 257711865856,
    "enterprise_value": 298528866304,
@@ -587,7 +587,7 @@
   },
   {
    "ticker": "AMZN",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/AMZN/key-statistics/",
    "market_cap": 2965070413824,
    "enterprise_value": 3155685539840,
@@ -636,7 +636,7 @@
   },
   {
    "ticker": "APP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/APP/key-statistics/",
    "market_cap": 167533002752,
    "enterprise_value": 167875379200,
@@ -685,7 +685,7 @@
   },
   {
    "ticker": "ARM",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ARM/key-statistics/",
    "market_cap": 197725290496,
    "enterprise_value": 194604302336,
@@ -734,7 +734,7 @@
   },
   {
    "ticker": "ASML",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ASML/key-statistics/",
    "market_cap": 518209568768,
    "enterprise_value": 28605520281600,
@@ -783,7 +783,7 @@
   },
   {
    "ticker": "AVGO",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/AVGO/key-statistics/",
    "market_cap": 1905840619520,
    "enterprise_value": 1934614462464,
@@ -832,7 +832,7 @@
   },
   {
    "ticker": "AXON",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/AXON/key-statistics/",
    "market_cap": 35873554432,
    "enterprise_value": 37206515712,
@@ -881,7 +881,7 @@
   },
   {
    "ticker": "BKNG",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/BKNG/key-statistics/",
    "market_cap": 113786290176,
    "enterprise_value": 118776291328,
@@ -930,7 +930,7 @@
   },
   {
    "ticker": "BKR",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/BKR/key-statistics/",
    "market_cap": 48482091008,
    "enterprise_value": 61796089856,
@@ -979,7 +979,7 @@
   },
   {
    "ticker": "CCEP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CCEP/key-statistics/",
    "market_cap": 50984706048,
    "enterprise_value": 62232453120,
@@ -1025,7 +1025,7 @@
   },
   {
    "ticker": "CDNS",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CDNS/key-statistics/",
    "market_cap": 76721856512,
    "enterprise_value": 77991157760,
@@ -1074,7 +1074,7 @@
   },
   {
    "ticker": "CEG",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CEG/key-statistics/",
    "market_cap": 98680684544,
    "enterprise_value": 121791684608,
@@ -1123,7 +1123,7 @@
   },
   {
    "ticker": "CMCSA",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CMCSA/key-statistics/",
    "market_cap": 97155530752,
    "enterprise_value": 177063526400,
@@ -1172,7 +1172,7 @@
   },
   {
    "ticker": "COST",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/COST/key-statistics/",
    "market_cap": 466765152256,
    "enterprise_value": 452068114432,
@@ -1221,7 +1221,7 @@
   },
   {
    "ticker": "CPRT",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CPRT/key-statistics/",
    "market_cap": 29779040256,
    "enterprise_value": 27677323264,
@@ -1267,7 +1267,7 @@
   },
   {
    "ticker": "CRWD",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CRWD/key-statistics/",
    "market_cap": 267584094208,
    "enterprise_value": 263081869312,
@@ -1316,7 +1316,7 @@
   },
   {
    "ticker": "CRWV",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CRWV/key-statistics/",
    "market_cap": 32126320640,
    "enterprise_value": 93719969792,
@@ -1365,7 +1365,7 @@
   },
   {
    "ticker": "CSCO",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CSCO/key-statistics/",
    "market_cap": 525252362240,
    "enterprise_value": 540860383232,
@@ -1411,7 +1411,7 @@
   },
   {
    "ticker": "CSX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CSX/key-statistics/",
    "market_cap": 91266646016,
    "enterprise_value": 109042581504,
@@ -1457,7 +1457,7 @@
   },
   {
    "ticker": "CTAS",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/CTAS/key-statistics/",
    "market_cap": 90691903488,
    "enterprise_value": 93503062016,
@@ -1506,7 +1506,7 @@
   },
   {
    "ticker": "DASH",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/DASH/key-statistics/",
    "market_cap": 77316120576,
    "enterprise_value": 74642038784,
@@ -1555,7 +1555,7 @@
   },
   {
    "ticker": "DDOG",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/DDOG/key-statistics/",
    "market_cap": 71064010752,
    "enterprise_value": 67137650688,
@@ -1604,7 +1604,7 @@
   },
   {
    "ticker": "DXCM",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/DXCM/key-statistics/",
    "market_cap": 30440253440,
    "enterprise_value": 30015254528,
@@ -1653,7 +1653,7 @@
   },
   {
    "ticker": "EXC",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/EXC/key-statistics/",
    "market_cap": 45587197952,
    "enterprise_value": 97311195136,
@@ -1702,7 +1702,7 @@
   },
   {
    "ticker": "FANG",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/FANG/key-statistics/",
    "market_cap": 51562635264,
    "enterprise_value": 67679412224,
@@ -1751,7 +1751,7 @@
   },
   {
    "ticker": "FAST",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/FAST/key-statistics/",
    "market_cap": 60153016320,
    "enterprise_value": 60392816640,
@@ -1800,7 +1800,7 @@
   },
   {
    "ticker": "FER",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/FER/key-statistics/",
    "market_cap": 44914614272,
    "enterprise_value": 53630504960,
@@ -1849,7 +1849,7 @@
   },
   {
    "ticker": "FTNT",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/FTNT/key-statistics/",
    "market_cap": 148514226176,
    "enterprise_value": 144275734528,
@@ -1898,7 +1898,7 @@
   },
   {
    "ticker": "GEHC",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/GEHC/key-statistics/",
    "market_cap": 36003733504,
    "enterprise_value": 43835736064,
@@ -1947,7 +1947,7 @@
   },
   {
    "ticker": "GILD",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/GILD/key-statistics/",
    "market_cap": 202584506368,
    "enterprise_value": 220779511808,
@@ -1996,7 +1996,7 @@
   },
   {
    "ticker": "GOOG",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/GOOG/key-statistics/",
    "market_cap": 3555424731136,
    "enterprise_value": 3458680750080,
@@ -2045,7 +2045,7 @@
   },
   {
    "ticker": "GOOGL",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/GOOGL/key-statistics/",
    "market_cap": 3601035427840,
    "enterprise_value": 3504291446784,
@@ -2094,7 +2094,7 @@
   },
   {
    "ticker": "HON",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/HON/key-statistics/",
    "market_cap": 74414227456,
    "enterprise_value": 85705228288,
@@ -2143,7 +2143,7 @@
   },
   {
    "ticker": "HONA",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/HONA/key-statistics/",
    "market_cap": 55163539456,
    "enterprise_value": 69867536384,
@@ -2189,7 +2189,7 @@
   },
   {
    "ticker": "IDXX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/IDXX/key-statistics/",
    "market_cap": 57682575360,
    "enterprise_value": 58458001408,
@@ -2238,7 +2238,7 @@
   },
   {
    "ticker": "INTC",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/INTC/key-statistics/",
    "market_cap": 303327051776,
    "enterprise_value": 316098052096,
@@ -2287,7 +2287,7 @@
   },
   {
    "ticker": "INTU",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/INTU/key-statistics/",
    "market_cap": 74933321728,
    "enterprise_value": 77478502400,
@@ -2336,7 +2336,7 @@
   },
   {
    "ticker": "ISRG",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ISRG/key-statistics/",
    "market_cap": 151927013376,
    "enterprise_value": 148016103424,
@@ -2385,7 +2385,7 @@
   },
   {
    "ticker": "KDP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/KDP/key-statistics/",
    "market_cap": 47696617472,
    "enterprise_value": 85138284544,
@@ -2434,7 +2434,7 @@
   },
   {
    "ticker": "KLAC",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/KLAC/key-statistics/",
    "market_cap": 180590608384,
    "enterprise_value": 181842051072,
@@ -2483,7 +2483,7 @@
   },
   {
    "ticker": "LIN",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/LIN/key-statistics/",
    "market_cap": 233329328128,
    "enterprise_value": 257657323520,
@@ -2532,7 +2532,7 @@
   },
   {
    "ticker": "LITE",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/LITE/key-statistics/",
    "market_cap": 57342791680,
    "enterprise_value": 56802930688,
@@ -2581,7 +2581,7 @@
   },
   {
    "ticker": "LRCX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/LRCX/key-statistics/",
    "market_cap": 223664062464,
    "enterprise_value": 219962130432,
@@ -2630,7 +2630,7 @@
   },
   {
    "ticker": "MAR",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MAR/key-statistics/",
    "market_cap": 103890149376,
    "enterprise_value": 121115148288,
@@ -2679,7 +2679,7 @@
   },
   {
    "ticker": "MCHP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MCHP/key-statistics/",
    "market_cap": 36626251776,
    "enterprise_value": 41724051456,
@@ -2728,7 +2728,7 @@
   },
   {
    "ticker": "MDLZ",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MDLZ/key-statistics/",
    "market_cap": 80874414080,
    "enterprise_value": 101631410176,
@@ -2777,7 +2777,7 @@
   },
   {
    "ticker": "MELI",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MELI/key-statistics/",
    "market_cap": 77555965952,
    "enterprise_value": 86341967872,
@@ -2826,7 +2826,7 @@
   },
   {
    "ticker": "META",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/META/key-statistics/",
    "market_cap": 1883668611072,
    "enterprise_value": 1916061614080,
@@ -2875,7 +2875,7 @@
   },
   {
    "ticker": "MNST",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MNST/key-statistics/",
    "market_cap": 87148429312,
    "enterprise_value": 83534241792,
@@ -2921,7 +2921,7 @@
   },
   {
    "ticker": "MPWR",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MPWR/key-statistics/",
    "market_cap": 69995249664,
    "enterprise_value": 68925382656,
@@ -2970,7 +2970,7 @@
   },
   {
    "ticker": "MRNA",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MRNA/key-statistics/",
    "market_cap": 101503213568,
    "enterprise_value": 100561215488,
@@ -3019,7 +3019,7 @@
   },
   {
    "ticker": "MRVL",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MRVL/key-statistics/",
    "market_cap": 144434774016,
    "enterprise_value": 142421999616,
@@ -3068,7 +3068,7 @@
   },
   {
    "ticker": "MSFT",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MSFT/key-statistics/",
    "market_cap": 3465285206016,
    "enterprise_value": 3534707228672,
@@ -3117,7 +3117,7 @@
   },
   {
    "ticker": "MSTR",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MSTR/key-statistics/",
    "market_cap": 28708198400,
    "enterprise_value": 41759731712,
@@ -3166,7 +3166,7 @@
   },
   {
    "ticker": "MU",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/MU/key-statistics/",
    "market_cap": 859512700928,
    "enterprise_value": 789342650368,
@@ -3215,7 +3215,7 @@
   },
   {
    "ticker": "NBIS",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/NBIS/key-statistics/",
    "market_cap": 27875520512,
    "enterprise_value": 36547522560,
@@ -3264,7 +3264,7 @@
   },
   {
    "ticker": "NFLX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/NFLX/key-statistics/",
    "market_cap": 269333905408,
    "enterprise_value": 278640754688,
@@ -3313,7 +3313,7 @@
   },
   {
    "ticker": "NVDA",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/NVDA/key-statistics/",
    "market_cap": 3403919917056,
    "enterprise_value": 3365901959168,
@@ -3362,7 +3362,7 @@
   },
   {
    "ticker": "NXPI",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/NXPI/key-statistics/",
    "market_cap": 67429212160,
    "enterprise_value": 74841219072,
@@ -3411,7 +3411,7 @@
   },
   {
    "ticker": "ODFL",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ODFL/key-statistics/",
    "market_cap": 35480068096,
    "enterprise_value": 35033841664,
@@ -3460,7 +3460,7 @@
   },
   {
    "ticker": "ORLY",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ORLY/key-statistics/",
    "market_cap": 71919706112,
    "enterprise_value": 82021695488,
@@ -3509,7 +3509,7 @@
   },
   {
    "ticker": "PANW",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/PANW/key-statistics/",
    "market_cap": 411279949824,
    "enterprise_value": 410936934400,
@@ -3558,7 +3558,7 @@
   },
   {
    "ticker": "PAYX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/PAYX/key-statistics/",
    "market_cap": 40197316608,
    "enterprise_value": 44020658176,
@@ -3607,7 +3607,7 @@
   },
   {
    "ticker": "PCAR",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/PCAR/key-statistics/",
    "market_cap": 56615120896,
    "enterprise_value": 62478118912,
@@ -3656,7 +3656,7 @@
   },
   {
    "ticker": "PDD",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/PDD/key-statistics/",
    "market_cap": 128290717696,
    "enterprise_value": -323719495680,
@@ -3705,7 +3705,7 @@
   },
   {
    "ticker": "PEP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/PEP/key-statistics/",
    "market_cap": 193413840896,
    "enterprise_value": 234326835200,
@@ -3754,7 +3754,7 @@
   },
   {
    "ticker": "PLTR",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/PLTR/key-statistics/",
    "market_cap": 501561032704,
    "enterprise_value": 491341840384,
@@ -3803,7 +3803,7 @@
   },
   {
    "ticker": "PYPL",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/PYPL/key-statistics/",
    "market_cap": 47488733184,
    "enterprise_value": 51459735552,
@@ -3852,7 +3852,7 @@
   },
   {
    "ticker": "QCOM",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/QCOM/key-statistics/",
    "market_cap": 176400203776,
    "enterprise_value": 184711200768,
@@ -3901,7 +3901,7 @@
   },
   {
    "ticker": "REGN",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/REGN/key-statistics/",
    "market_cap": 108569559040,
    "enterprise_value": 98721980416,
@@ -3950,7 +3950,7 @@
   },
   {
    "ticker": "RKLB",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/RKLB/key-statistics/",
    "market_cap": 37982547968,
    "enterprise_value": 31183593472,
@@ -3999,7 +3999,7 @@
   },
   {
    "ticker": "ROP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ROP/key-statistics/",
    "market_cap": 44777340928,
    "enterprise_value": 54186041344,
@@ -4048,7 +4048,7 @@
   },
   {
    "ticker": "ROST",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/ROST/key-statistics/",
    "market_cap": 61617426432,
    "enterprise_value": 62355681280,
@@ -4097,7 +4097,7 @@
   },
   {
    "ticker": "SBUX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/SBUX/key-statistics/",
    "market_cap": 121603063808,
    "enterprise_value": 140182159360,
@@ -4146,7 +4146,7 @@
   },
   {
    "ticker": "SHOP",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/SHOP/key-statistics/",
    "market_cap": 231561101312,
    "enterprise_value": 227022094336,
@@ -4195,7 +4195,7 @@
   },
   {
    "ticker": "SNDK",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/SNDK/key-statistics/",
    "market_cap": 99557015552,
    "enterprise_value": 94552023040,
@@ -4244,7 +4244,7 @@
   },
   {
    "ticker": "SNPS",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/SNPS/key-statistics/",
    "market_cap": 81011638272,
    "enterprise_value": 88233943040,
@@ -4293,7 +4293,7 @@
   },
   {
    "ticker": "SPCX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/SPCX/key-statistics/",
    "market_cap": 2107102068736,
    "enterprise_value": 2056465022976,
@@ -4339,7 +4339,7 @@
   },
   {
    "ticker": "STX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/STX/key-statistics/",
    "market_cap": 137973121024,
    "enterprise_value": 139387109376,
@@ -4388,7 +4388,7 @@
   },
   {
    "ticker": "TER",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/TER/key-statistics/",
    "market_cap": 34402091008,
    "enterprise_value": 34121680896,
@@ -4437,7 +4437,7 @@
   },
   {
    "ticker": "TMUS",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/TMUS/key-statistics/",
    "market_cap": 183137632256,
    "enterprise_value": 296505638912,
@@ -4481,12 +4481,12 @@
     "close": 172.89,
     "cross_sma50": 234.89,
     "cross_sma200": 235.04,
-    "cross_close": 223.02
+    "cross_close": 223.01
    }
   },
   {
    "ticker": "TRI",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/TRI/key-statistics/",
    "market_cap": 44295163904,
    "enterprise_value": 46914162688,
@@ -4535,7 +4535,7 @@
   },
   {
    "ticker": "TSLA",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/TSLA/key-statistics/",
    "market_cap": 1555489226752,
    "enterprise_value": 1527087366144,
@@ -4584,7 +4584,7 @@
   },
   {
    "ticker": "TSM",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/TSM/key-statistics/",
    "market_cap": 1805463060480,
    "enterprise_value": 11541803958272,
@@ -4633,7 +4633,7 @@
   },
   {
    "ticker": "TTWO",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/TTWO/key-statistics/",
    "market_cap": 39548850176,
    "enterprise_value": 40786649088,
@@ -4682,7 +4682,7 @@
   },
   {
    "ticker": "TXN",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/TXN/key-statistics/",
    "market_cap": 268365201408,
    "enterprise_value": 273778196480,
@@ -4731,7 +4731,7 @@
   },
   {
    "ticker": "VRTX",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/VRTX/key-statistics/",
    "market_cap": 133211226112,
    "enterprise_value": 133386330112,
@@ -4780,7 +4780,7 @@
   },
   {
    "ticker": "WDAY",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/WDAY/key-statistics/",
    "market_cap": 39755517952,
    "enterprise_value": 40313520128,
@@ -4829,7 +4829,7 @@
   },
   {
    "ticker": "WDC",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/WDC/key-statistics/",
    "market_cap": 134670278656,
    "enterprise_value": 134278283264,
@@ -4868,7 +4868,7 @@
     "trading_days_since": 37,
     "state": "below",
     "sma50": 325.18,
-    "sma200": 427.65,
+    "sma200": 427.64,
     "gap_pct": -23.96,
     "close": 359.77,
     "cross_sma50": 418.79,
@@ -4878,7 +4878,7 @@
   },
   {
    "ticker": "WMT",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/WMT/key-statistics/",
    "market_cap": 987512373248,
    "enterprise_value": 1063152386048,
@@ -4927,7 +4927,7 @@
   },
   {
    "ticker": "XEL",
-   "as_of": "2026-12-26T08:07:48+00:00",
+   "as_of": "2026-12-26T09:00:53+00:00",
    "source": "https://finance.yahoo.com/quote/XEL/key-statistics/",
    "market_cap": 51491168256,
    "enterprise_value": 91744165888,
