@@ -15,6 +15,11 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "universe_all.json")
 UA = "Mozilla/5.0 (compatible; BullishYoung/1.0)"
+CORE_ETFS = {"VOO": "Vanguard S&P 500 ETF", "SPY": "State Street SPDR S&P 500 ETF Trust",
+             "QQQ": "Invesco QQQ Trust", "IWM": "iShares Russell 2000 ETF",
+             "DIA": "State Street SPDR Dow Jones Industrial Average ETF Trust",
+             "SCHD": "Schwab U.S. Dividend Equity ETF", "JEPI": "JPMorgan Equity Premium Income ETF",
+             "JEPQ": "JPMorgan Nasdaq Equity Premium Income ETF"}
 SOURCES = {
     "R1000": "https://www.ishares.com/us/products/239707/ishares-russell-1000-etf/latest-holdings.csv",
     "R2000": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf/latest-holdings.csv",
@@ -124,6 +129,14 @@ def main():
         if memberships:
             rows.append({"ticker": item["ticker"], "name": item.get("name") or item["ticker"],
                          "sector": item.get("sector") or None, "memberships": memberships})
+    # Core ETFs are a fixed safeguard so they search and chart without a live lookup.
+    for ticker, name in CORE_ETFS.items():
+        existing = next((row for row in rows if row["ticker"] == ticker), None)
+        if existing:
+            if "ETF" not in existing["memberships"]:
+                existing["memberships"].append("ETF")
+        else:
+            rows.append({"ticker": ticker, "name": name, "sector": "ETF", "memberships": ["ETF"]})
     rows.sort(key=lambda item: item["ticker"])
     if not rows:
         raise SystemExit("no universe sources and no previous universe; refusing to write")

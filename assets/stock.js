@@ -20,7 +20,7 @@ shell("").then(async () => {
   document.title = `Bullish Young — ${ticker}`;
   let basket = BY.basket?.positions?.find((x) => x.ticker === ticker);
   document.querySelector(".stock-head").innerHTML =
-    `<div><h1>${ticker} · ${s.name || ""}</h1><div class="muted">${s.sector || "—"} · ${s.industry || "—"}</div></div>${s.dividend_tag ? `<span class="dividend-tag">${s.dividend_tag}</span>` : ""}${BY.starButton(ticker)}<span class="stock-price">${BY.money(s.price)}</span><span class="${s.change >= 0 ? "up" : "down"}">${BY.change(s.change)} (${BY.pct(s.chg_pct)})</span>${basket ? `<span class="mobile-break"></span><span class="pill basket-pill ${basket.status.includes("Above") ? "green" : basket.status.includes("10%") ? "amber" : ""}">${BY.money(basket.target_usd)} · ${basket.status}</span>` : ""}`;
+    `<div><h1>${ticker} · ${s.name || ""}</h1><div class="muted">${s.sector || "—"} · ${s.industry || "—"}</div></div>${BY.dividendTag(s)}${BY.starButton(ticker)}<span class="stock-price">${BY.money(s.price)}</span><span class="${s.change >= 0 ? "up" : "down"}">${BY.change(s.change)} (${BY.pct(s.chg_pct)})</span>${basket ? `<span class="mobile-break"></span><span class="pill basket-pill ${basket.status.includes("Above") ? "green" : basket.status.includes("10%") ? "amber" : ""}">${BY.money(basket.target_usd)} · ${basket.status}</span>` : ""}`;
   let chartError = null;
   let dailyData = await fetch(`data/history/${ticker}.json`).then((r) => r.ok ? r.json() : null).catch(() => null);
   if (!dailyData?.length) {
@@ -98,14 +98,14 @@ function renderDividends(s, rows, annual) {
   let el = document.querySelector("#dividends"), facts = dividendFacts(s, rows, annual);
   if (!facts.paid.length) { el.innerHTML = `<h2>Dividends</h2><p class="muted">No dividend</p>`; return; }
   let years = Object.entries(facts.totals).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 12);
-  el.innerHTML = `<h2>Dividends ${s.dividend_tag ? `<span class="dividend-tag">${s.dividend_tag}</span>` : ""}</h2>
+  el.innerHTML = `<h2>Dividends ${BY.dividendTag(s)}</h2>
     <div class="dividend-summary">
       <div><span>Latest</span><strong>${BY.money(facts.latest.amount)}</strong><small>Ex-date ${facts.latest.date}</small></div>
       <div><span>Frequency</span><strong>${facts.frequency}</strong></div>
       <div><span>TTM total</span><strong>${BY.money(s.ttm_dividend ?? facts.ttm)}</strong></div>
       <div><span>Forward annual</span><strong>${BY.money(s.forward_dividend ?? facts.forward)}</strong></div>
       <div><span>Forward yield</span><strong>${facts.yield == null ? "—" : `${BY.fmt(facts.yield)}%`}</strong></div>
-      <div><span>Increase streak</span><strong>${s.dividend_streak ?? "—"}${s.dividend_streak != null ? " years" : ""}</strong></div>
+      <div><span>Increase streak</span><strong>${s.dividend_streak ?? "—"}${s.dividend_streak != null ? " years" : ""}</strong>${s.dividend_tag_note ? `<small>${s.dividend_tag_note}</small>` : ""}</div>
     </div>
     <div class="table-wrap dividend-history"><table><thead><tr><th class="text">Year</th><th>Split-adjusted dividends/share</th></tr></thead><tbody>${years.map(([year, total]) => `<tr><td class="text">${year}</td><td>${BY.money(total)}</td></tr>`).join("")}</tbody></table></div>
     <details><summary>Recent payouts</summary><div class="table-wrap"><table><thead><tr><th class="text">Ex-date</th><th>Split-adjusted amount</th></tr></thead><tbody>${facts.paid.slice(-16).reverse().map((row) => `<tr><td class="text">${row.date}</td><td>${BY.money(row.amount)}</td></tr>`).join("")}</tbody></table></div></details>`;

@@ -59,11 +59,13 @@ jobs:
           pattern: universe-shard-*
           path: .tmp/shards
       - run: python scripts/refresh_universe.py --merge-dir .tmp/shards
+      - name: Refresh daily chart history for the full market
+        run: python scripts/refresh_history.py --years 2 --batch 150
       - name: Commit refreshed data
         run: |
           git config user.name "data-bot"
           git config user.email "data-bot@users.noreply.github.com"
-          git add data/universe_all.json data/universe_stats.json data/universe_dividends
+          git add data/universe_all.json data/universe_stats.json data/universe_dividends data/history
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Nightly universe refresh $(date -u +%FT%TZ)"
           for attempt in 1 2 3; do

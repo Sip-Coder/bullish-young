@@ -172,6 +172,140 @@ def dividend_summary(rows, price, memberships):
     }, annual
 
 
+
+CORE_ETFS = ["VOO", "SPY", "QQQ", "IWM", "DIA", "SCHD", "JEPI", "JEPQ"]
+TAG_RANK = {None: 0, "Contender": 1, "Aristocrat": 2, "King": 3}
+TAG_YEARS = {"King": 50, "Aristocrat": 25, "Contender": 10}
+VERIFIED_KEYS = ("dividend_verified_tag", "dividend_verified_source")
+
+
+def yahoo_coverage_years(payload, today=None):
+    """Years of dividend history Yahoo actually covers, through the last complete year."""
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    years = [int(y) for y in (payload or {}).get("a", {}) if str(y).isdigit()]
+    if not years:
+        days = [row[0] for row in (payload or {}).get("d", []) if row]
+        years = [int(day[:4]) for day in days if str(day)[:4].isdigit()]
+    if not years:
+        return 0
+    return max(0, (today.year - 1) - min(years) + 1)
+
+
+def recent_dividend_cut(payload, today=None):
+    """True when Yahoo shows a recent dividend cut or suspension that has not been restored.
+
+    Looks at split-adjusted payouts from the last five years. A drop of more than
+    15% from one payout to the next counts as a cut unless the latest payout is back
+    at or above the pre-drop amount. Special dividends (a payout well above the
+    surrounding regular payouts) are ignored so they do not look like cuts.
+    """
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    rows = [(day, float(amount)) for day, amount in (payload or {}).get("d", []) if amount and amount > 0]
+    if not rows:
+        return False
+    rows.sort()
+    last_day = dt.date.fromisoformat(rows[-1][0])
+    if (today - last_day).days > 400:
+        return True  # payments stopped
+    start = (today - dt.timedelta(days=5 * 366)).isoformat()
+    window = [row for row in rows if row[0] >= start]
+    if len(window) < 2:
+        return False
+    amounts = [amount for _, amount in window]
+    regular = []
+    for index, amount in enumerate(amounts):
+        neighbors = [amounts[j] for j in (index - 1, index + 1) if 0 <= j < len(amounts)]
+        # Only an interior spike above BOTH neighbors is a special dividend. A high
+        # payout followed by a much smaller one is a cut, not a special.
+        special = len(neighbors) == 2 and all(amount > 1.8 * n for n in neighbors)
+        if not special:
+            regular.append(amount)
+    for index in range(1, len(regular)):
+        before, after = regular[index - 1], regular[index]
+        if after < before * 0.85 and regular[-1] < before * 0.98:
+            return True
+    return False
+
+
+def load_verified_refs(paths):
+    """Read local cross-check lists (never committed). Returns {ticker: (tag, source)}."""
+    verified = {}
+    for path in paths:
+        data = load(path, {})
+        if not isinstance(data, dict):
+            continue
+        source = "Sure Dividend" if "suredividend" in os.path.basename(path).lower() else "Dividend Growth Investor"
+        for key, value in data.items():
+            if not isinstance(value, list):
+                continue
+            label = key.lower()
+            if "king" in label:
+                tag = "King"
+            elif "aristocrat" in label:
+                tag = "Aristocrat"
+            elif "contender" in label:
+                tag = "Contender"
+            else:
+                continue
+            for ticker in value:
+                ticker = str(ticker).strip().upper().replace(".", "-")
+                prior = verified.get(ticker)
+                if prior is None or TAG_RANK[tag] > TAG_RANK[prior[0]]:
+                    verified[ticker] = (tag, source)
+                elif TAG_RANK[tag] == TAG_RANK[prior[0]] and source not in prior[1]:
+                    verified[ticker] = (tag, prior[1] + " / " + source)
+    return verified
+
+
+def apply_verified_tags(stocks, dividends, verified=None):
+    """Let verified lists set a streak tag only where Yahoo's dividend history is too short.
+
+    verified: optional {ticker: (tag, source)} from local reference files. When absent
+    (GitHub Actions), the verified tag/source saved on each prior row is reused.
+    Yahoo decides recent cuts: a recent unrecovered cut removes the override.
+    """
+    applied, blocked, kept = [], [], []
+    for row in stocks:
+        ticker = row.get("ticker")
+        if verified is not None and ticker in verified:
+            row["dividend_verified_tag"], row["dividend_verified_source"] = verified[ticker]
+        tag = row.get("dividend_verified_tag")
+        source = row.get("dividend_verified_source") or "Sure Dividend"
+        # Start from Yahoo's own tag every time so a removed override falls back cleanly.
+        yahoo_tag = row.get("dividend_yahoo_tag", row.get("dividend_tag"))
+        if "dividend_yahoo_tag" not in row:
+            row["dividend_yahoo_tag"] = row.get("dividend_tag")
+        yahoo_tag = row.get("dividend_yahoo_tag")
+        row["dividend_tag"] = yahoo_tag
+        row.pop("dividend_tag_note", None)
+        row.pop("dividend_tag_source", None)
+        if not tag:
+            continue
+        payload = dividends.get(ticker) or {}
+        years = yahoo_coverage_years(payload)
+        if recent_dividend_cut(payload):
+            blocked.append(ticker)
+            row["dividend_verified_cut"] = True
+            continue
+        row.pop("dividend_verified_cut", None)
+        truncated = years < TAG_YEARS.get(tag, 0)
+        if truncated and TAG_RANK.get(tag, 0) > TAG_RANK.get(yahoo_tag, 0):
+            row["dividend_tag"] = tag
+            row["dividend_tag_source"] = source
+            row["dividend_tag_note"] = f"Dividend {tag} via {source}; Yahoo history covers {years} yrs"
+            applied.append(ticker)
+        else:
+            kept.append(ticker)
+    return applied, blocked, kept
+
+
+def fill_etf_fields(stocks):
+    for row in stocks:
+        if row.get("ticker") in CORE_ETFS:
+            row["memberships"] = sorted(set(row.get("memberships") or []) | {"ETF"})
+            if not row.get("sector"):
+                row["sector"] = "ETF"
+
 def pull_one(item, old_stats, old_dividends):
     ticker = item["ticker"]
     error = None
@@ -202,13 +336,18 @@ def pull_one(item, old_stats, old_dividends):
             splits = normalize_series(tk.splits)
             summary, annual = dividend_summary(dividends, row["price"], row["memberships"])
             row.update(summary)
+            row["dividend_yahoo_tag"] = summary.get("dividend_tag")
             history_payload = {"d": dividends, "s": splits, "a": annual}
             return ticker, finite(row), history_payload, None
         except Exception as exc:
             error = str(exc)
             if attempt < 2: time.sleep(2 ** attempt)
     old = old_stats.get(ticker)
-    if old: old = {**old, "stale": True}
+    if old:
+        old = {**old, "stale": True}
+        for key in VERIFIED_KEYS + ("dividend_yahoo_tag",):
+            if key in old_stats.get(ticker, {}):
+                old[key] = old_stats[ticker][key]
     return ticker, old, old_dividends.get(ticker), error
 
 
@@ -254,7 +393,20 @@ def merge_mode(directory):
         payload = load(path, {})
         for row in payload.get("stocks", []): stocks[row["ticker"]] = row
         dividends.update(payload.get("dividends", {})); failures.update(payload.get("failures", {}))
+    # Carry verified-list attributions forward from the committed dataset so the
+    # nightly job keeps them without the uncommitted reference lists.
+    for ticker, row in stocks.items():
+        prior = old_stats.get(ticker) or {}
+        for key in VERIFIED_KEYS:
+            if key in prior and key not in row:
+                row[key] = prior[key]
+        if "dividend_yahoo_tag" not in row:
+            row["dividend_yahoo_tag"] = row.get("dividend_tag")
     rows = sorted(stocks.values(), key=lambda row: row["ticker"])
+    fill_etf_fields(rows)
+    applied, blocked, kept = apply_verified_tags(rows, dividends)
+    print(f"verified dividend tags: {len(applied)} applied, {len(blocked)} blocked by recent Yahoo cuts, "
+          f"{len(kept)} left to Yahoo")
     write_stats(os.path.join(DATA, "universe_stats.json"), rows)
     out_dir = os.path.join(DATA, "universe_dividends"); os.makedirs(out_dir, exist_ok=True)
     buckets = {}
@@ -270,6 +422,22 @@ def merge_mode(directory):
     print(f"merge: {len(rows)} stats, {len(dividends)} dividend histories, {len(failures)} soft failures from {len(files)} shards")
 
 
+def apply_verified_mode(paths):
+    stats_path = os.path.join(DATA, "universe_stats.json")
+    payload = load(stats_path, {})
+    _, dividends = prior_data()
+    verified = load_verified_refs(paths) if paths else None
+    rows = payload.get("stocks", [])
+    fill_etf_fields(rows)
+    applied, blocked, kept = apply_verified_tags(rows, dividends, verified)
+    write_stats(stats_path, rows)
+    print(f"verified dividend tags: {len(applied)} applied, {len(blocked)} blocked by recent Yahoo cuts, "
+          f"{len(kept)} left to Yahoo")
+    print("applied:", ", ".join(applied))
+    print("blocked:", ", ".join(blocked))
+    print("left to Yahoo:", ", ".join(kept))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--shard-index", type=int, default=0)
@@ -278,8 +446,12 @@ def main():
     parser.add_argument("--output", default=os.path.join(ROOT, ".tmp", "universe-shard.json"))
     parser.add_argument("--sample", help="comma-separated tickers")
     parser.add_argument("--merge-dir")
+    parser.add_argument("--apply-verified", nargs="*", metavar="REF_JSON",
+                        help="seed/refresh verified dividend tags from local reference lists, then exit")
     args = parser.parse_args()
-    if args.merge_dir: merge_mode(args.merge_dir)
+    if args.apply_verified is not None:
+        apply_verified_mode(args.apply_verified)
+    elif args.merge_dir: merge_mode(args.merge_dir)
     else: shard_mode(args)
 
 
