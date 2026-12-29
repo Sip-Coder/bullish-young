@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T10:25:12+00:00",
+ "generated_at": "2026-12-29T11:40:07+00:00",
  "series": {
   "QYLD": {
    "ticker": "QYLD",
@@ -35,7 +35,7 @@
    "ticker": "ES=F",
    "slug": "ES-F",
    "name": "E-Mini S&P 500 Mar 27",
-   "price": 7467.75,
+   "price": 7470.5,
    "price_date": "2026-12-29"
   }
  }
