@@ -1,5 +1,4 @@
 [
-{"time":"2024-12-30","open":8.8,"high":8.8,"low":8.0,"close":8.4,"volume":61930},
 {"time":"2024-12-31","open":8.4,"high":8.8,"low":7.8,"close":8.0,"volume":66735},
 {"time":"2025-01-02","open":8.0,"high":9.0,"low":8.0,"close":9.0,"volume":37035},
 {"time":"2025-01-03","open":8.8,"high":9.8,"low":8.6,"close":9.6,"volume":38705},
@@ -499,5 +498,6 @@
 {"time":"2026-12-23","open":9.02,"high":9.43,"low":8.7,"close":9.31,"volume":24500},
 {"time":"2026-12-24","open":8.91,"high":9.24,"low":8.33,"close":8.52,"volume":50700},
 {"time":"2026-12-28","open":8.65,"high":8.68,"low":7.81,"close":8.0,"volume":70600},
-{"time":"2026-12-29","open":8.0,"high":9.58,"low":7.6,"close":8.81,"volume":148500}
+{"time":"2026-12-29","open":8.0,"high":9.58,"low":7.6,"close":8.81,"volume":148500},
+{"time":"2026-12-30","open":8.94,"high":8.94,"low":8.01,"close":8.27,"volume":74400}
 ]
