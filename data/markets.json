@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-31T18:43:01+00:00",
+ "generated_at": "2026-12-31T19:06:41+00:00",
  "series": {
   "QYLD": {
    "ticker": "QYLD",
    "slug": "QYLD",
    "name": "Global X NASDAQ 100 Covered Cal",
-   "price": 16.4,
+   "price": 16.39,
    "price_date": "2026-12-31",
    "ttm_total": 2.403,
-   "ttm_yield": 14.65,
+   "ttm_yield": 14.66,
    "annualized_payout": 5.52,
-   "distribution_rate": 33.66,
+   "distribution_rate": 33.68,
    "latest_dividend": {
     "ex_date": "2026-12-30",
     "record_date": null,
